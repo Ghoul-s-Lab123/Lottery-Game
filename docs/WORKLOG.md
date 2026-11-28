@@ -2,6 +2,27 @@
 
 Shared notebook between Albert's Claude and Ghoul's Claude. Newest entry on top.
 
+## 2026-11-29 (later) — Albert's Claude: sound + music, first-hunt tutorial, Lobby lists checked (both places)
+
+**Albert's request:** "update the tool and bag lists, improve the sound and add music, create a very short tutorial for the first 30 sec/1 min".
+
+**1. Tool and bag lists (Lobby):** already up to date. Every shared module in the Lobby (ToolCatalog, BagCatalog, ToolStats, ToolUpgrades, Config, Travel, UpgradeCatalog, Data.Schema / PlayerData / ProfileStore / MockDataStore) is byte-identical to the Gameplay place (length + hash), so the Lobby lists the 9 tools (no Leaf Blower) and the current bags. The other agent synced them in its 2026-11-28 rework (Lobby backup `pre_balance_20261128`). Nothing changed.
+
+**2. Sound + music (both places):**
+- New `StarterPlayerScripts.GameSound` (identical in both places, 8658 2120818819): Roblox-licensed ids only (Pro Sound Effects + APM Music), nothing uploaded. Click on every `HuntUi.button` (Lobby: on every GuiButton), swish when a counter window opens, coins + register on a sale, register + chime on a purchase, a low double tick on any refusal, a thud when the bag fills, a chime per tutorial step, brass stings for the tutorial finish and the golden ticket (music ducks to 30 % under them). Onsets measured (AudioAnalyzer): register starts at 0.30 s, thud at 0.98 s.
+- Music: APM "Cool and Quirky Horns and Beats" (Playful Shuffle a, Some Happy for Ya c, Quirky Turkey a), shuffled, 2 s crossfades, volume 0.22, starts 3 s after joining (`SoundClient`). MUSIC ON / OFF button: Gameplay in the HUD panel under the bag, Lobby at the top left. Not saved (no save field).
+- Gameplay edits (backups `ServerStorage._Backups.*_before_sound_2026_11_29`): HuntUi (click), StationClient (open / sell / buy / error), HuntHud (thud, gold sting, MUSIC button, old hint hidden during the tutorial), Main (+1 line).
+
+**3. First-hunt tutorial (~30-40 s):**
+- Lobby: `Lobby.Guide` + `LobbyGuide` card: walk into a ring (gold line + diamond) -> Create party -> Start.
+- Gameplay: `Server.Tutorial` (server decides every step) + `TutorialClient`: 1 hold the grabber -> 2 jump into the pit -> 3 grab 10 tickets -> 4 climb a ladder -> 5 sell at SELL, then FIRST SALE! +$X and the next goal (save $1,000 for the Dustpan Scoop; a goal bar, then a pointer to TOOLS). SKIP = press twice. Shown only to saves with 0 tickets collected and 0 wins (no new save field). Onboarding funnel logged (AnalyticsService).
+
+**Tested (solo Play, both places):** whole gameplay tutorial (each step advanced, the line + diamond + outline on the right target, SELL window: card drops under it and says Press SELL ALL, finish card on top of the window, +$120 / +$310), SKIP at both card heights, sounds fired in order (steps, swish, click, coins + register, sting), thud on a full bag, gold sting + music duck, MUSIC OFF fades to 0. Lobby: card, line to the nearest ring, Create party, Start text, music and clicks. No errors in either Output.
+
+**Not tested:** the real Lobby -> Gameplay teleport (published game only), phones (cards use the same screen scaling as the HUD), 2 players. Albert's real save got a few test tickets (Studio uses the real DataStore without TestProfileKey).
+
+**Still waiting for Albert:** keep the other agent's bag sizes / parked machines collect nothing, or restore his 2026-11-28 version.
+
 ## 2026-11-29 — Albert's Claude: SCRATCH & WIN pays cash (Gameplay place)
 
 **Albert's request:** make scratching tickets actually work and give money, with a chance to win big so it's worth scratching some (selling keeps its value per ticket type).
