@@ -2,6 +2,22 @@
 
 Shared notebook between Albert's Claude and Ghoul's Claude. Newest entry on top.
 
+## 2026-11-29 — Albert's Claude: SCRATCH & WIN pays cash (Gameplay place)
+
+**Albert's request:** make scratching tickets actually work and give money, with a chance to win big so it's worth scratching some (selling keeps its value per ticket type).
+
+**Done (Studio):**
+- New `Shared.ScratchCatalog`: prizes as multiples of the scratched ticket's own sell value. JACKPOT x1000 (1 in 10,000), HUGE WIN x100 (1 in 833), BIG WIN x25 (1 in 286), x10 (1 in 100), x5 (1 in 40), x3 (1 in 20), DOUBLE (1 in 9), MONEY BACK (3 in 10), NO WIN (about half). Average payout 1.2x the sell value (simulated 200,000 scratches: 1.202, 49.9 % win). A plain ticket's jackpot is $10,000, a Rainbow's $750,000. TEST tuning.
+- `Server.Shop` action `Scratch` (rarity id): must stand at either scratch desk, takes one ticket (`Session.takeTicket`), rolls the prize on the server, pays cash; 0.6 s between scratches. Studio-only `ScratchForce` attribute forces a prize for testing.
+- `StationClient` SCRATCH & WIN window: pick a ticket type (one row for all 7), the card shows its top prize; hold to scratch (or drag over the silver panel); the result is decided when you start scratching (no peek-and-cancel); win = chime + pop, BIG / HUGE / JACKPOT = bells + coloured ribbon; SCRATCH ANOTHER. Odds listed under the card.
+- Booth: prompt "Scratch / Scratch & win", subtitle WIN BIG (map + `StockroomBuilder.Booths.Scratch`). Backups: `ServerStorage._Backups.*_before_scratch_2026_11_29`.
+
+**Tested (solo Play):** money back +$750 on a Rainbow, jackpot +$10,000 (plain) and +$750,000 (Rainbow), BIG WIN +$3,750 (Ruby) with the ribbon; cash and bag counts match; spam 8 requests = 1 scratch; out of that ticket type, too far away, bad ids all refused; works from both desks; SELL window still pays per type. No errors in Output.
+
+**Not tested:** phones (window fits by the existing scaling), 2 players.
+
+**Seen while checking (needs Albert / Ghoul):** another agent's 2026-11-28 "balance rework" (no WORKLOG entry) replaced my +40 % bags (now 200 ... 36,000) and set parked machines to collect nothing again, which is the opposite of Albert's 2026-11-28 request. Waiting for Albert's call.
+
 ## 2026-11-28 (evening) — Albert's Claude: leaf blower removed, bags +40 %, machines fixed (Gameplay place)
 
 **Albert's request:** delete the leaf blower; every bag +40 %; Ride-on and Rotary Sweeper must collect when you stand still, not look transparent, and be held with both hands; the Ride-on usable anywhere, not just from the pit floor.
