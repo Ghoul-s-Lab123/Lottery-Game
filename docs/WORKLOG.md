@@ -2,6 +2,21 @@
 
 Shared notebook between Albert's Claude and Ghoul's Claude. Newest entry on top.
 
+## 2026-11-29 (late night) — Albert's Claude: secret room restyled to the game's look, smaller dancers without eyes (Gameplay)
+
+**Albert's request:** "make the tickets smaller, remove their eyes and make the room resemble the graphics of the game more".
+
+**Done (Studio, `ServerStorage.SecretRoomBuilder` re-run; room = 33 Models, 623 parts, 0 union fallbacks):**
+1. **Smaller tickets:** each dancer is now the REAL pile ticket (`AssetKit.Tickets.Regular`, same mesh, print and tint as the tickets you dig) standing up at true size, 2.4 x 1 (was a 3 x 2 block on longer legs). Thin navy arms and legs, white gloves. Model attribute `Scale` = 0.6 makes them hop less.
+2. **No eyes:** eyes, pupils, cheeks and mouth removed; the front shows the ticket's own LUCKY TICKET / clover print, the back its barcode. Top hat and bow kept; the bow tie became a straw boater. `SecretRoomClient` no longer has the eyes-follow-you code.
+3. **The game's look:** the shell now reuses the hall's recipe from `StockroomBuilder.Shell` and `Kit` colours: stone tile floor (STONE / STONE2 / GROUT) with a coral inlay from the ladder mat to a frame round the golden lever, dusty blue walls with the wainscot / battens / navy skirting / walnut chair rail / navy cornice, 4 navy pilasters (base, cap, knee brace) carrying navy beams (two of them frame the hatch hole), the wood soffit with plank seams, the hall's navy pendants (smaller) with its light colour (255, 226, 192), one run of ticket bunting, cartons like the SELL trolley's. Warm orange point lights and the walnut floor are gone.
+- **Critic pass** (separate reviewer, before fixes: matches the game 8/10, quality 7.5/10, all 3 asks met). Fixed what it found: pendants smaller and higher, limbs / shoes / top hat navy instead of black (shoes 25 % smaller), stage deck salmon and the arch burgundy (like the booths), bunting raised so it clears the LUCKY PRESS crest, belt legs navy, wainscot a shade darker.
+- Hashes: SecretRoomBuilder 41061 136097431, SecretRoomClient 26430 1215316529 (Server.SecretRoom, Pile, Schema unchanged).
+
+**Tested (solo Play, dev save key):** GO INSIDE -> all 4 dancers dance (twists, jazz hands, no arms crossing), conveyor tickets, press; lever pull swings, boosts the press, repeat toast "Fresh ticket! Reward already claimed." (gems unchanged); nothing solid in the drop column under the hatch except the ladder trusses. No errors in Output.
+
+**Not tested:** phones, 2 players, published game. Badge still waiting for Albert (`BADGE_ID` nil).
+
 ## 2026-11-29 (night) — Albert's Claude: secret LUCKY PRESS room under the pit (easter egg, Gameplay + Lobby Schema)
 
 **Albert's request:** "an easteregg with a trapdoor hidden beneath the tickets at the bottom and that will lead you to a small room". Albert approved the idea (a secret ticket printing room with dancing tickets) and picked reward C: a few gems (once per account) AND a badge.
