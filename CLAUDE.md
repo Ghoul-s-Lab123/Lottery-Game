@@ -106,3 +106,4 @@ Work split (Albert's list, 2026-11-27): Albert's Claude = gameplay systems (05, 
 - The owner's latest request wins over the prompt text, and the prompt text wins over the diagrams. Diagrams 06 and 07 still show the old 24-stud depth and 90 × 90 lobby.
 - Do only the current phase, and report real tests. Don't publish, spend Robux, or delete places or data without the owner's OK.
 - Ask design questions in plain chat with a recommendation. The owner answers directly.
+- Lesson (2026-11-30): finding the golden ticket ended in a plain banner ("special reward not configured yet") and a small LEAVE / RETURN box at the bottom, and Albert found it "too simple" -> the golden find is the hunt's biggest moment: stage it (camera, light, music), give every player something to do in it, show the buttons last, and never show developer placeholder text to players.
