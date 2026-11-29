@@ -2,6 +2,27 @@
 
 Shared notebook between Albert's Claude and Ghoul's Claude. Newest entry on top.
 
+## 2026-11-29 (night) — Albert's Claude: secret LUCKY PRESS room under the pit (easter egg, Gameplay + Lobby Schema)
+
+**Albert's request:** "an easteregg with a trapdoor hidden beneath the tickets at the bottom and that will lead you to a small room". Albert approved the idea (a secret ticket printing room with dancing tickets) and picked reward C: a few gems (once per account) AND a badge.
+
+**Done (Studio):**
+- **Map** (`ServerStorage.SecretRoomBuilder`, edit-time, re-runnable: `require(game.ServerStorage.SecretRoomBuilder:Clone()).build()`): `Workspace.Map.SecretRoom` = 27 Models (576 parts, Atomic streaming), under the pit's north-east corner (room x 74..100, z 56..80, floor y -54). The hatch is a 3 x 3 block of pile columns (x 93.8..98.5, z 73.8..78.5) cut into the pit floor: `Map.Pit.PitFloor` is now 4 parts (`PitFloor` + `PitFloorE1..E3`; original in `ServerStorage._Backups.PitFloor_before_hatch_2026_11_29`). Room: LUCKY PRESS (spinning rollers, flywheel, gauges, lamps), conveyor into a FRESH TICKETS crate, round stage with chasing bulbs + 4 dancing tickets (faces, arms, legs, hat / bow tie / bow), gramophone, founder's desk (letter "Whoever finds this room has the luck of the ticket."), golden lever, roll shelves, crates, lamps, string lights, framed "No. 000001". Two hint signs on the north pit wall: HATCH BELOW / KEEP CLEAR under the rim, a HATCH arrow near the floor. Ladder = two invisible trusses (4 wide, like the pit ladders) + yellow rails.
+- **Server.SecretRoom** (started from `Main`): once the 9 hatch columns are dug to the floor (at most 1 ticket left each) the hatch's Open prompt appears; opening calls the new `Pile.block(cells)` (those columns stay empty until a new pile, nothing slides back), drops the lid collider, lights the room. The golden lever: FIRST pull per account = **25 gems** (Albert: "not too many") + the badge; the save remembers it in the new profile list **`Secrets`** ("PrintRoom"). Later pulls only play the show. Analytics custom events SecretHatchOpened / SecretRoomFound.
+- **Badge:** code ready, `SecretRoom.BADGE_ID = nil` (no badge exists yet, never invent one). Set it to the real id and every pull awards it to anyone who doesn't own it yet.
+- **SecretRoomClient** (StarterPlayerScripts): lid swing (creak + thud), press / conveyor / bulbs / dancers animated only within 80 studs, dancers' eyes follow you, APM "Swing Patrol (c)" from the gramophone (own SoundGroup, the MUSIC button still mutes it), stockroom music muffled (EQ) while you are inside, lever pull, golden ticket flies out + confetti, SECRET FOUND card (+25 GEMS). Reduced Motion: no hops / spins / confetti.
+- **Pile:** `Pile.block`, `Pile.isBlocked`, `Pile.Generation` (a new pile closes the hatch). **Schema** (BOTH places, identical, 15521 1365769988): new field `Secrets` (list of short ids). No schema version bump: an older server just drops it, so publish both places together.
+- **TestPanel:** SECRET ROOM section: DIG THE HATCH FREE (digs a stable cone), GO TO HATCH, GO INSIDE, FORGET I FOUND IT (SAVED).
+
+- **Critic pass** (a separate reviewer on the screenshots, 6/10 before fixes): palette moved to the stockroom's (navy wainscot, blue panels, walnut floor, tan crates with coral ticket stencils); dancers twice as thick, in a staggered row facing the ladder (nobody hidden, arms never cross), a ±35° twist instead of a full spin; reward card bigger with the gem diamond + screen confetti; 64 confetti bits; repeat line shortened to "Fresh ticket! Reward already claimed."; braced lid underside, coral landing mat, wider rim sign. Ladder colour kept (same yellow as the pit ladders).
+- Script hashes (length hash): Schema 15521 1365769988 (Lobby identical), Pile 22377 1608276221, Main 1261 732215107, TestPanel 17609 715199224, SecretRoom 10583 1775608858, SecretRoomClient 27140 1689316297, SecretRoomBuilder 36407 1548903439.
+
+**Tested (solo Play, isolated save key):** hint sign readable from the pile; dug the hatch free (1,729 tickets in a cone round it), prompt appeared, E opened it (toast "A secret hatch! Climb down the ladder."), fell through into the room, everything animating with music; first pull +25 gems (0 -> 25) + card; second pull no gems + "You already found this room" line; lever swing 97 degrees, golden ticket, 40 confetti bits; climbed the ladder back out (climbing needs you to face it: the game is first person). Lobby Play loads profiles with the new Schema. No errors in either Output.
+
+**Not tested:** 2 players, phones, the badge (no id yet), published game.
+
+**Ghoul should know:** the room sits under the pit floor in the north-east corner; don't build there. The dig to reach the hatch is big on purpose (solo pile about 1,700 tickets round it; easy with the Ride-on).
+
 ## 2026-11-29 (later) — Albert's Claude: sound + music, first-hunt tutorial, Lobby lists checked (both places)
 
 **Albert's request:** "update the tool and bag lists, improve the sound and add music, create a very short tutorial for the first 30 sec/1 min".
