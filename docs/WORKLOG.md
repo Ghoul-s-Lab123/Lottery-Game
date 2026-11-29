@@ -2,6 +2,40 @@
 
 Shared notebook between Albert's Claude and Ghoul's Claude. Newest entry on top.
 
+## 2026-11-30 — Albert's Claude: THE BIG DRAW, the golden ticket find is now a show (Gameplay)
+
+**Albert's request:** "I dont like how simple it is when you find the golden ticket, like its just a simple message at the bottom that tells you to leave ... come with a more interactive and cool ideea". I pitched THE BIG DRAW, Albert: "I like it, please make it like that". Finder reward: my pick B (Albert didn't choose, so I took the recommended one) = **+25 saved gems for the finder** on top of the team gems.
+
+**What happens now (about 28 s, every player in the server):**
+1. **The find:** the golden ticket bursts out of the pile in a fountain of tickets + confetti, a gold spotlight beam drops on the finder, the world dims, letterbox bars, HUD / hotbar hidden, everyone's camera swings to the finder: "YOU FOUND IT!" / "<NAME> FOUND IT!". The finder lifts the real golden ticket (AssetKit Golden, crown, **No. 000001**) over their head with both arms (ArmIK), "TICKET No. 0 0 0 0 0 1" on screen.
+2. **The machine:** a lottery ball machine (glass globe with 16 tumbling balls, tube, 6 cups, a giant golden-ticket board with 6 seven-segment digits and chasing marquee bulbs) comes down from the roof over the middle of the pit.
+3. **The draw (interactive):** 6 turns. The finder draws first, then the others in join order, round robin (solo = you press all 6). Your turn = a big red DRAW! button with a 5 s timer (click, tap, E, Space, gamepad A); nobody pressing = the machine draws by itself, so an AFK player never stalls it. Each press: a numbered ball shoots up the tube, hops into its cup, its digit lights red, rising chime. The last ball gets a drum roll, a push-in and slow motion: 0-0-0-0-0 ... 1.
+4. **Jackpot:** confetti cannons along both long pit walls and the board ends, the hall pendants flash gold, bright flash, the board blinks, brass sting + crowd cheer. Then a giant cheque (LUCKY TICKET CO., "PAY TO THE ORDER OF <name>", ONE WINNING LOTTERY, +25 GEMS, No. 000001) drops beside the finder, coins rain, poppers: "YOU WON! / FINDER BONUS +25 GEMS". The cheque pops away 2.5 s after the show (it would block the finder's view).
+5. **Results card** (replaces the small bottom box): JACKPOT!, then WINS (+1 this hunt), TICKETS THIS HUNT, GEMS EARNED (incl. finder bonus), HUNT TIME counting up row by row, NEW RECORD! / FIRST WIN! stamp, buttons last: RETURN TO LOBBY, LEAVE, KEEP DIGGING (folds the card into a "HUNT WON - RESULTS" chip at the top; tap it or press M to reopen). Late joiners get a short card (ticket was found + buttons).
+The old 9 s banner with "special reward not configured yet" and the "+N GEMS" toast are gone. Every ball always matches: the win, gems and bonus are granted at the claim, the show is the victory lap.
+
+**Scripts (Studio; length + hash):**
+- NEW `ServerStorage.GoldShowBuilder` 11661 429992553: builds `ReplicatedStorage.GoldShowKit` { DrawMachine (202 parts), Cheque } in the stockroom palette (StockroomBuilder Kit). Re-run: `require(game.ServerStorage.GoldShowBuilder:Clone()).build()`.
+- NEW `ServerScriptService.Server.GoldShow` 8323 2116350045: timeline, turns, `GoldShowEvent` remote (client "Draw" counts only from the player whose turn it is), per-player Results, ReplicatedStorage attribute `GoldShow` (Running / Done), `NUMBER = "000001"`, `FINDER_GEMS = 25`, Studio `replay`.
+- NEW `StarterPlayerScripts.GoldShowClient` 48809 1248820830: everything you see and hear. Sounds: Roblox-licensed only (APM: Snare Drum Roll 1842251033 played from 0.35 s, Mascot Party Mnemonic1 9045119921; Pro Sound Effects: Door Chime 10 9114132512, Crowd Cheer And Applause 1 9112766176; plus GameSound's sting / whoosh / coins / thud), onsets measured. Reduced Motion: cuts, no shake, less confetti; phones: about half the confetti.
+- `PostGoldClient` 13656 1608854353: the results card + chip (Choose / Notice remotes unchanged).
+- `Server.Gold` 6191 27828759: `grantFinderReward` pays +25 gems (Session.addGems), starts GoldShow; `Config.GoldenReward` no longer read (kept, Config is shared by both places).
+- `Server.RunStats` 7002 449487949: remembers each player's win (seconds, new best, first win) for the card (`RunStats.lastWin`).
+- `Server.TestPanel` 17956 1730887666: GOLDEN TICKET section got **REPLAY THE BIG DRAW** (grants nothing again).
+- `HuntHud` 11438 2052915393: no gold banner / gems toast. `FirstPersonClient` 3489 398011254: mouse free while the results card or your DRAW button is up (the old M toggle moved to PostGoldClient).
+- Backups of the 6 edited scripts: `ServerStorage._Backups.BigDraw_before_2026_11_30`.
+
+**Tested (solo Play, dev save):** FIND IT NOW and REPLAY: all beats seen in screenshots (find + hold, machine, 6 balls with E / automatic / quick presses, last ball in slow motion, jackpot, cheque beside the finder, card). E pressed in turn 1 = counted (`auto false`); no press = the machine draws after 5 s. KEEP DIGGING -> chip, M -> card back with the numbers at once. After the show: body unanchored, AutoRotate back on, HUD + hotbar back, nothing left in `Workspace.GoldShow`. No errors in Output. Each test credited a win + 50 gems to the **dev** test save only.
+**Not tested:** 2+ players (turn hand-over, other players' view of the finder's pose: needs Server & Clients), phones, the published game, RETURN TO LOBBY / LEAVE (teleport and kick only work live). Frame rate only measured with the Studio window in the background (15 fps there with or without the show).
+
+**Good to know:**
+- The golden ticket in the game prints **GRAND PRIZE No. 000001** with a crown; `Assets/Textures/FWL_TicketAtlas_512.png` in this repo is an older print (482719). The board uses 000001.
+- This place has **no PlayerModule** in PlayerScripts: `WaitForChild("PlayerModule")` hangs forever (it did, the first try). To hold a player still for a cutscene: anchor their own root on their client + `Humanoid.AutoRotate = false` (first person otherwise turns them to face the cutscene camera, i.e. their back to it).
+- `PileView.surfaceY(x, z)` returned the pit floor (-40.8) at the pile top in this test; GoldShowClient uses the finder's feet instead.
+- Testing with the Studio MCP: an `execute_luau` still running while a script moves a Scriptable camera makes Studio reset the camera when it ends. Start the show from a call that returns at once, then wait with keyboard `wait` steps and screenshot.
+
+**Next:** Albert plays it (P > GOLDEN TICKET > FIND IT NOW, or REPLAY THE BIG DRAW) and says what to change; a 2-player test; publish both places when happy.
+
 ## 2026-11-29 (late night) — Albert's Claude: secret room restyled to the game's look, smaller dancers without eyes (Gameplay)
 
 **Albert's request:** "make the tickets smaller, remove their eyes and make the room resemble the graphics of the game more".
