@@ -2,6 +2,21 @@
 
 Shared notebook between Albert's Claude and Ghoul's Claude. Newest entry on top.
 
+## 2026-11-30 (later) — Albert's Claude: cheque says 1,000,000 ROBUX, golden ticket buried in the lower half (Gameplay)
+
+**Albert's request:** "make it so on the golden ticket it writes 1 million robux instead of 25 gems and make it so the golden ticket can only spawn between the bottom and the half height of the pile so it doesnt spawn on the top and is found in a few seconds".
+
+1. **Prize text:** THE BIG DRAW cheque now reads **1,000,000 / ROBUX** in the amount box and **ONE MILLION ROBUX** on the words line; the "YOU WON!" line under it says **1,000,000 ROBUX** (was "+25 GEMS" / "FINDER BONUS +25 GEMS"). All of it is ONE table at the top of `GoldShowClient`: `PRIZE = { Amount, Unit, Words, Line }`. It is **text only**: the finder's real reward is unchanged (+25 saved gems, `GoldShow.FINDER_GEMS`, still shown on the results card as "incl. finder bonus +25").
+   - **Risk, told to Albert:** Roblox's Community Standards treat promised / implied free Robux as a scam pattern; a cheque that says a player won 1,000,000 Robux they never get can draw reports or moderation once the game is public. Safer swap if needed: `$1,000,000` (lottery money) in that one table. Albert decides before publishing.
+2. **Gold depth:** `Pile.generate` puts the golden ticket between the pit floor and half its column's height (`HuntTuning.Pile.GoldLowerShare = 0.5`, replaces GoldDepthMin / Max 4-9). Measured over 5,000 simulated piles: 1 player = 16-39 tickets under the surface (6-16 studs), 2 = 26-59, 3 = 37-79, 4 = 44-94 (18-38 studs). Still well inside the pit (GoldEdgeMargin 5); gems never sit next to it.
+
+**Scripts (Studio; length + hash):** `GoldShowClient` 49024 55849353, `ServerStorage.GoldShowBuilder` 11963 1501147811 (cheque labels Amount / Unit / Words; kit rebuilt), `Server.Pile` 22718 167818923, `Shared.HuntTuning` 4199 1517699160.
+
+**Tested (solo Play):** new pile printed "gold 32 layers deep" (1 player, pile ~35 high), TestPanel says "gold 32 layers down"; REPLAY THE BIG DRAW: the dropped cheque's labels read 1,000,000 / ROBUX / ONE MILLION ROBUX / the player's name, the screen line read YOU WON! / 1,000,000 ROBUX; cheque picture checked in Edit mode (text fits). No errors in Output. REPLAY grants nothing, so no save changed.
+**Not tested:** finding the deep gold by hand (UNCOVER IT / FIND IT NOW still work the same way), 2+ player piles in Play (only simulated).
+
+**Next:** Albert decides Robux text vs `$1,000,000` before publishing; plays a hunt to feel the new depth (small steps: change `GoldLowerShare`).
+
 ## 2026-11-30 — Albert's Claude: THE BIG DRAW, the golden ticket find is now a show (Gameplay)
 
 **Albert's request:** "I dont like how simple it is when you find the golden ticket, like its just a simple message at the bottom that tells you to leave ... come with a more interactive and cool ideea". I pitched THE BIG DRAW, Albert: "I like it, please make it like that". Finder reward: my pick B (Albert didn't choose, so I took the recommended one) = **+25 saved gems for the finder** on top of the team gems.
