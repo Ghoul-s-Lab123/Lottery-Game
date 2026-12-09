@@ -2,6 +2,22 @@
 
 Shared notebook between Albert's Claude and Ghoul's Claude. Newest entry on top.
 
+## 2026-12-09 — Albert's Claude: secret room music 30 % quieter, crossfades with the stockroom music (Gameplay)
+
+**Albert's request:** "lower down the volume of the secret room music by 30% and when you start hearing it, I want the games music to lower until its not hearable anymore so they dont overlay eachother, when you walk from the secret room music, the games music should be hearable again (if you have it on of course)".
+
+1. **Gramophone 30 % quieter:** `SecretRoomClient` plays "Swing Patrol (c)" at volume 0.35 (was 0.5).
+2. **No more two musics at once:** one "room mix" value follows the camera (the 3D sound listener): 0 in the hall, 1 inside the room or with your eyes in the hatch hole (up to 3 studs over the room's ceiling). It moves over ~2 s (Albert's rule: music fades, never cuts). The gramophone's bus `RoomMusic` = mix; the stockroom music gets the other share through the equalizer `SecretRoomFade` on `SoundService.Music` (all bands down to -80 dB). This replaces the old "muffled stockroom music under the gramophone" (that layering was the overlap). GameSound is untouched (it must stay identical in both places).
+3. **Music OFF still wins:** the MUSIC button silences both (the gramophone bus also follows `GameSound.musicOn()`).
+   - Side effect: the gramophone is no longer heard faintly through the floor from the pit corner; it starts at the hatch.
+
+**Script (Studio; length + hash):** `StarterPlayerScripts.SecretRoomClient` 27833 443417883 (was 26430 1215316529).
+
+**Tested (solo Play, numbers read every 0.3-1 s):** hall = stockroom music 0 dB, gramophone bus 0. TestPanel GO INSIDE: stockroom music -4.7 / -10 / -16 / -27 / -41 dB at 0.3 / 0.7 / 1.2 / 2 / 3 s, -80 dB once settled; gramophone bus 0.42 -> 0.99. Back to the hall: stockroom music -7.7 / -3.3 / -1.4 / -0.4 / 0 dB, gramophone bus 0.59 -> 0 by 3-5 s. MUSIC OFF (real HUD click): silent in the hall, in the room and after; MUSIC ON again = back to normal. No errors in Output.
+**Not tested:** climbing the actual ladder by hand (the test teleported in and out; the hatch-hole rule is by position), phones (audio only, nothing on screen changed).
+
+**Next:** Albert listens in the room and says if the gramophone should be quieter / louder still (one number: 0.35 in `bindRadio`).
+
 ## 2026-11-30 (later) — Albert's Claude: cheque says 1,000,000 ROBUX, golden ticket buried in the lower half (Gameplay)
 
 **Albert's request:** "make it so on the golden ticket it writes 1 million robux instead of 25 gems and make it so the golden ticket can only spawn between the bottom and the half height of the pile so it doesnt spawn on the top and is found in a few seconds".
