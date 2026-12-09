@@ -2,6 +2,21 @@
 
 Shared notebook between Albert's Claude and Ghoul's Claude. Newest entry on top.
 
+## 2026-12-09 (later) — Albert's Claude: secret room music +30 %, heard a little from above, gradual crossfade (Gameplay)
+
+**Albert's request:** "increase the secret room volume by 30% and I want it to be hearable from above but only a little, and when one song goes quiet and anotehr starts to play again, I want it to be gradually, not sudden".
+
+1. **Gramophone +30 %:** volume 0.455 (was 0.35; 0.35 x 1.3). Its roll-off now reaches 80 studs (was 60) so the sound from above still reaches the top of a full pile. In the room it sounds the same distance-wise as before.
+2. **Heard a little from above:** over the room's outline (+15 studs sideways: the pile over the NE corner and the rim corner) the gramophone plays muffled (EQ `SecretRoomMuffle` on the `RoomMusic` bus: mid -5 dB, high -20 dB) at bus level `ABOVE` = 0.9 times the 3D roll-off. The stockroom music stays at full there. Measured (PlaybackLoudness: stockroom music ~170, gramophone ~80 at 0.455): about **-15 dB under the stockroom music on a 1-player pile, -12 dB dug down next to the hatch, -26 dB from the rim corner, silent in the hall**.
+3. **Gradual crossfade:** the old fade moved by a fixed share per frame, so the incoming song jumped to about -8 dB in the first 0.3 s. Now one value moves at a steady speed (3 s end to end) through an S-curve: the outgoing song falls with (1 - s)^2, the incoming one rises with s^2 (near silent at the start, both -12 dB halfway, full at 3 s). The muffle opens up along the same curve. The MUSIC button fades both over 2 s (steady speed too).
+
+**Script (Studio; length + hash):** `StarterPlayerScripts.SecretRoomClient` 29674 173236232 (was 27833 443417883). Tunables at the top of the room-music block: `FADE` 3, `ABOVE` 0.9, `ABOVE_MARGIN` 15, `MUFFLE_MID` / `MUFFLE_HIGH` -5 / -20; volume in `bindRadio`.
+
+**Tested (solo Play, numbers read every 0.25-1 s):** going in: stockroom music 0 -> -1.9 -> -5.5 -> -17 -> -29 -> -55 -> -80 dB over ~3 s while the gramophone bus rose 0.40 -> 1.00 and the muffle opened; going back up: the reverse in ~3 s, settling at the faint "from above" level; back in the hall the gramophone bus went to 0 over ~3 s. MUSIC OFF / ON with real HUD clicks: both silent with it off (in the room too), back with it on. Studio in the background drops frames, so the timestamps are uneven; every value fits the curve. No errors from this script in Output (one unrelated "Infinite yield possible" from `BoothFx` waiting for the streamed-in `Stations.Upgrades`).
+**Not tested:** what it sounds like (numbers only, Albert listens), climbing the ladder by hand, phones (audio only).
+
+**Next:** Albert listens on the pile over the NE corner and in the room; louder / quieter from above = `ABOVE`, in the room = the 0.455 in `bindRadio`, fade length = `FADE`.
+
 ## 2026-12-09 — Albert's Claude: secret room music 30 % quieter, crossfades with the stockroom music (Gameplay)
 
 **Albert's request:** "lower down the volume of the secret room music by 30% and when you start hearing it, I want the games music to lower until its not hearable anymore so they dont overlay eachother, when you walk from the secret room music, the games music should be hearable again (if you have it on of course)".
