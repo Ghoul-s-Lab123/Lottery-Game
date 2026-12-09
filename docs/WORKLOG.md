@@ -2,6 +2,21 @@
 
 Shared notebook between Albert's Claude and Ghoul's Claude. Newest entry on top.
 
+## 2026-12-09 (evening) — Albert's Claude: the Lucky Press prints a DIAMOND ticket (Gameplay)
+
+**Albert's request:** "make the ticket from the secret room reward, the one that gives you 25 gems when you pull the lever, a diamond ticket".
+
+1. **The printed ticket:** pulling the golden lever now makes the press shoot out the game's own **Diamond Ticket** (the pile's rarity-5 art, `HuntAssets.Tickets.Rarity.Diamond`, copied there by `Server.Tools`; navy with the white diamond and "DIAMOND TICKET"), with an icy glow (PointLight `bfe6fa` = RarityCatalog's Diamond colour), small twinkles (ParticleEmitter `Twinkle`, Roblox's default sparkle, 16/s, off with Reduced Motion) and icy confetti (white / ice blue / gem blue). Before the art has streamed in it falls back to a belt ticket tinted Diamond. Was a belt ticket painted gold.
+2. **Text:** the SECRET FOUND card's second line says "A Diamond Ticket from the Lucky Press" (was "The Lucky Press"); a repeat pull says "Fresh diamond ticket! Reward already claimed."
+3. **Unchanged:** the reward (first pull per account = 25 saved gems + the badge once it exists), the golden lever itself, and the "first golden ticket" in the glass case (decor).
+
+**Script (Studio; length + hash):** `StarterPlayerScripts.SecretRoomClient` 31630 449077840 (was 29674 173236232). `printGolden` -> `printDiamond`, `confetti(at, amount, palette?)`.
+
+**Tested (solo Play):** TestPanel GO INSIDE, then the server fired SecretRoomEvent "Lever" + "Reward" (the client side of a real pull): `DiamondPrint` appeared with the Diamond colour map 71828029591038, the ice-blue light and twinkles, flew out of the press (screenshot), burst into 64 icy confetti bits, and the card read SECRET FOUND! / A Diamond Ticket from the Lucky Press / +25 GEMS. No errors in Output. The real prompt pull was not pressed (server reward code untouched).
+**Not tested:** phones (the card line is longer but TextScaled; card size unchanged).
+
+**Next:** Albert pulls the lever once in Play to see it.
+
 ## 2026-12-09 (later) — Albert's Claude: secret room music +30 %, heard a little from above, gradual crossfade (Gameplay)
 
 **Albert's request:** "increase the secret room volume by 30% and I want it to be hearable from above but only a little, and when one song goes quiet and anotehr starts to play again, I want it to be gradually, not sudden".
